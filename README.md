@@ -1,6 +1,6 @@
-# Collective evidence assurance: the proposed program
+# DARPA program proposal: collective evidence assurance
 
-Eric Gladstone · Research presentation · Collective inference & AI reliability · Proposed to DARPA's Defense Sciences Office · November 2026.
+Eric Gladstone · Research presentation · Collective inference & AI reliability · Defense Sciences Office · November 2026.
 
 A reader-paced presentation of Collective Evidence Assurance, a research program proposed to DARPA's Defense Sciences Office. It follows the program's Heilmeier questions across 18 scenes and 50 passages: why a network of agreeing AI agents can still be wrong, what existing controlled experiments establish, the proposed collective-error envelope, how its predictions would be tested on held-out configurations against simpler baselines, and the program's risks, cost, stages, and examinations. Each scene states whether it shows a reported finding, a schematic, or a proposed test.
 
