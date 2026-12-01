@@ -40,7 +40,7 @@
 .sp .sp-full { grid-area: full; }
 @container (min-width: 1040px) {
   .sp .sp-grid {
-    grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+    grid-template-columns: minmax(0, 71fr) minmax(0, 29fr);
     column-gap: 32px;
     /* controls stay with the deck, so a long passage beside them never pushes
        the controls away from the deck */
@@ -169,30 +169,3 @@
   .sp .sp-transcript p, .sp .sp-full summary::before { transition: none; }
   .sp .sp-now__text p { animation: none; }
 }
-
-/* ---- reader-paced layout (CEA v3) ----------------------------------------
-   Deck and controls on the left, the current passage beside them. */
-.sp.sp-reader:focus { outline: none; }
-.sp.sp-reader .sp-kicker { justify-content: flex-start; margin: 0 0 10px; }
-.sp.sp-reader .sp-title {
-  margin: 0 0 18px; font-size: 19px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; color: var(--sp-text);
-}
-.sp.sp-reader .sp-now__text p { font-size: 17px; line-height: 1.65; max-width: 68ch; }
-.sp.sp-reader .sp-now__text .sp-empty { border-left-color: transparent; color: var(--sp-muted); font-style: italic; padding-left: 0; }
-.sp.sp-reader .sp-nav { display: flex; gap: 10px; margin: 24px 0 0 18px; }
-.sp.sp-reader .sp-btn { font-size: 15px; padding: 0 16px; }
-.sp.sp-reader .sp-btn.sp-next { border-color: var(--sp-accent); color: var(--sp-accent); }
-.sp.sp-reader .sp-btn:disabled { opacity: 0.35; cursor: default; }
-.sp.sp-reader .sp-track i { display: flex; gap: 2px; background: transparent; overflow: visible; height: 5px; }
-.sp.sp-reader .sp-track i b { position: static; flex: 1; width: auto; height: 5px; background: var(--sp-rule-strong); cursor: pointer; }
-.sp.sp-reader .sp-track i b.sp-done { background: var(--sp-accent); opacity: 0.55; }
-.sp.sp-reader .sp-track i b.sp-cur { background: var(--sp-accent); }
-.sp.sp-reader .sp-track { gap: 6px; }
-.sp.sp-reader .sp-hint { font-family: var(--sp-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--sp-muted); }
-.sp.sp-reader .sp-transcript { overflow: visible; }
-.sp.sp-reader .sp-transcript h3 {
-  margin: 1.8em 0 0.8em; font-family: var(--sp-mono); font-size: 11px; font-weight: 400;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--sp-muted);
-}
-.sp.sp-reader .sp-transcript h3:first-child { margin-top: 0; }
-@container (max-width: 640px) { .sp.sp-reader .sp-hint { display: none; } }

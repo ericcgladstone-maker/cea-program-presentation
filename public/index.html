@@ -4,53 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Collective Evidence Assurance · Eric Gladstone</title>
-
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="player.css">
 <script>if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add('embed');</script>
 <style>
   html, body { margin: 0; background: #051521; }
-  main { max-width: 1560px; margin: 0 auto; padding: 16px 24px 48px; }
+  main { max-width: 1200px; margin: 0 auto; padding: 16px; }
   .talk-head { margin: 24px 0 28px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   .talk-head h1 { margin: 0 0 8px; font-size: 28px; font-weight: 600; letter-spacing: -0.015em; color: #F6FAFD; }
+  .talk-head p { margin: 0; font-family: ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; color: #9FB2C1; }
+  /* ?embed=1 (the Graystone Talks page): the player alone, on the host page's background */
   .embed main { max-width: none; padding: 0 6px 0 0; }
   html.embed, .embed body { background: transparent; }
   .embed .talk-head, .embed .sp-full { display: none; }
-  .talk-head p { margin: 0; font-family: ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; color: #9FB2C1; }
 </style>
 </head>
 <body>
 <main>
 <header class="talk-head">
-  <h1>Collective Evidence Assurance</h1>
-  <p>Eric Gladstone · Predicting and limiting error in interconnected AI decisions · reader-paced presentation</p>
+  <h1>DARPA program proposal: collective evidence assurance</h1>
+  <p>Eric Gladstone · Research presentation · Collective inference &amp; AI reliability · Defense Sciences Office · November 2026</p>
 </header>
-<!-- PLAYER START: this block is what an embedding page copies -->
-<div class="sp sp-reader" data-sp="root" tabindex="-1">
+<!-- PLAYER START: the Sandia talk's player, unchanged -->
+<div class="sp" data-sp="root">
  <div class="sp-grid">
   <div class="sp-stage" data-sp="stage">
-    <iframe data-sp="deck" src="deck/index.html" title="Presentation: Collective Evidence Assurance" allow="fullscreen"></iframe>
+    <iframe data-sp="deck" src="deck/index.html" title="Presentation: DARPA program proposal, collective evidence assurance" allow="fullscreen"></iframe>
   </div>
 
   <aside class="sp-now" aria-label="Text for the current passage">
-    <p class="sp-kicker" data-sp="pos"></p>
-    <h2 class="sp-title" data-sp="title"></h2>
-    <div class="sp-now__text" data-sp="now" aria-live="polite"></div>
-    <div class="sp-nav">
-      <button type="button" class="sp-btn" data-sp="prev" aria-label="Previous passage">‹ Previous</button>
-      <button type="button" class="sp-btn sp-next" data-sp="next" aria-label="Next passage">Next ›</button>
-    </div>
+    <p class="sp-kicker"><span class="sp-steps"><span data-sp="pos"></span></span></p>
+    <div class="sp-now__text" data-sp="now"></div>
   </aside>
 
   <div class="sp-controls">
-    <div class="sp-bar">
+    <div class="sp-bar" role="group" aria-label="Presentation playback">
+      <button type="button" class="sp-btn" data-sp="prev" aria-label="Previous passage" title="Previous passage">‹</button>
+      <button type="button" class="sp-btn sp-play" data-sp="play" aria-label="Play" title="Play">▶</button>
+      <button type="button" class="sp-btn" data-sp="next" aria-label="Next passage" title="Next passage">›</button>
       <div class="sp-track" data-sp="track" aria-hidden="true"></div>
+      <span class="sp-time"><span data-sp="elapsed">0:00</span> / <span data-sp="total">0:00</span></span>
+      <label class="sp-sr" for="sp-speed">Playback speed</label>
+      <select class="sp-select sp-speed" id="sp-speed" data-sp="speed" title="Playback speed">
+        <option value="0.75">0.75×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.25">1.25×</option>
+        <option value="1.5">1.5×</option>
+      </select>
     </div>
     <div class="sp-where">
-      <label class="sp-sr" for="sp-jump">Jump to scene</label>
+      <label class="sp-sr" for="sp-jump">Jump to page</label>
       <select class="sp-quiet" id="sp-jump" data-sp="jump"></select>
       <button type="button" class="sp-quiet" data-sp="restart" aria-label="Restart from the beginning">↺ Restart</button>
-      <span class="sp-hint">← → to move between passages</span>
       <span class="sp-sr" data-sp="count" aria-live="polite"></span>
     </div>
   </div>
@@ -63,8 +68,19 @@
   </details>
  </div>
 </div>
-<script src="reader.js"></script>
-<script src="player.js"></script>
+<script src="timeline.js"></script>
+<script>
+  /* This deck reports itself ready after its fonts load, which can be after the frame's load event.
+     The Sandia player attaches once, at load, so it is started only when the deck is ready. */
+  (function wait() {
+    var f = document.querySelector('[data-sp="deck"]'), w;
+    try { w = f.contentWindow; } catch (e) {}
+    if (!(w && w.__deckReady && f.contentDocument.readyState === 'complete')) return setTimeout(wait, 100);
+    ['player.js', 'beats.js'].forEach(function (src) {
+      var el = document.createElement('script'); el.src = src; el.async = false; document.body.appendChild(el);
+    });
+  })();
+</script>
 <!-- PLAYER END -->
 </main>
 </body>
