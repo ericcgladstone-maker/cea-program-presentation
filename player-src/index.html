@@ -8,11 +8,14 @@
 <link rel="stylesheet" href="player.css">
 <script>if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add('embed');</script>
 <style>
-  html, body { margin: 0; background: #051521; }
+@font-face{font-family:"Geist Variable";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist-latin-wght-normal.woff2) format("woff2-variations")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist-mono-latin-wght-normal.woff2) format("woff2-variations")}
+
+  html, body { margin: 0; background: #F8F8FB; }
   main { max-width: 1200px; margin: 0 auto; padding: 16px; }
   .talk-head { margin: 24px 0 28px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  .talk-head h1 { margin: 0 0 8px; font-size: 28px; font-weight: 600; letter-spacing: -0.015em; color: #F6FAFD; }
-  .talk-head p { margin: 0; font-family: ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; color: #9FB2C1; }
+  .talk-head h1 { margin: 0 0 8px; font-size: 28px; font-weight: 600; letter-spacing: -0.035em; color: #18152D; font-family: "Geist Mono", "Geist Mono Variable", ui-monospace, Menlo, monospace; }
+  .talk-head p { margin: 0; font-family: ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 0.06em; color: #5C5A6C; }
   /* ?embed=1 (the Graystone Talks page): the player alone, on the host page's background */
   .embed main { max-width: none; padding: 0 6px 0 0; }
   html.embed, .embed body { background: transparent; }

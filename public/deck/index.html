@@ -7,11 +7,11 @@
    v13 deck: one navy ground, line enclosures with transparent interiors,
    Geist and Geist Mono, mint for emphasis, warm only for error. */
 :root{
-  --bg:#071A2B; --deep:#051521;
-  --text:#F6FAFD; --t2:#C6D3DE; --muted:#9FB2C1; --dim:#5E7383;
-  --mint:#6FD8BE; --node:#D8F2FF; --edge:#6FA79B; --warm:#D9A863;
-  --blue:#8FB8F0;
-  --rule:#ffffff24; --rule-2:#ffffff42;
+  --bg:#FFFFFF; --deep:#F8F8FB;
+  --text:#18152D; --t2:#403D55; --muted:#5C5A6C; --dim:#8A8899;
+  --mint:#4B3BB8; --node:#2A2740; --edge:#A6A3BA; --warm:#B26A00;
+  --blue:#0F7A5A;
+  --rule:#18152D24; --rule-2:#18152D42;
   --sans:"Geist Variable",system-ui,-apple-system,sans-serif;
   --mono:"Geist Mono Variable",ui-monospace,Menlo,monospace;
   --ease:cubic-bezier(.22,.61,.36,1);
@@ -1034,7 +1034,7 @@ text{font-family:var(--sans)}
     clearAll(); idx = i; stage.textContent = ''; fit();
     svg = E('svg', { viewBox: '0 0 1920 1080' }, stage);
     var defs = E('defs', {}, svg), pat = E('pattern', { id: 'hatch', width: 10, height: 10, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
-    E('line', { x1: 0, y1: 0, x2: 0, y2: 10, stroke: '#ffffff30', 'stroke-width': 3 }, pat);
+    E('line', { x1: 0, y1: 0, x2: 0, y2: 10, stroke: '#18152D30', 'stroke-width': 3 }, pat);
     ticks(); tokLayer = G(svg);
     LIVE = false;
     beats = SC[DECK[i].id]();

@@ -6,14 +6,14 @@
    site and the deck share the same palette and Geist), with the deck's values
    as fallbacks for the standalone page. */
 .sp {
-  --sp-bg: var(--bg, #071A2B);
-  --sp-deep: var(--bg-deep, #051521);
-  --sp-text: var(--text, #F6FAFD);
-  --sp-t2: var(--text-2, #C6D3DE);
-  --sp-muted: var(--text-muted, #9FB2C1);
-  --sp-accent: var(--accent, #6FD8BE);
-  --sp-rule: var(--rule, rgba(255, 255, 255, 0.14));
-  --sp-rule-strong: var(--rule-strong, rgba(255, 255, 255, 0.26));
+  --sp-bg: var(--bg, #FFFFFF);
+  --sp-deep: var(--bg-deep, #F8F8FB);
+  --sp-text: var(--text, #18152D);
+  --sp-t2: var(--text-2, #403D55);
+  --sp-muted: var(--text-muted, #5C5A6C);
+  --sp-accent: var(--accent, #4B3BB8);
+  --sp-rule: var(--rule, rgba(24,21,45,0.14));
+  --sp-rule-strong: var(--rule-strong, rgba(24,21,45,0.26));
   --sp-sans: var(--sans, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
   --sp-mono: var(--mono, ui-monospace, Menlo, monospace);
   font-family: var(--sp-sans);
@@ -168,4 +168,29 @@
 @media (prefers-reduced-motion: reduce) {
   .sp .sp-transcript p, .sp .sp-full summary::before { transition: none; }
   .sp .sp-now__text p { animation: none; }
+}
+
+/* Prototype 2026-12-12: beside the deck, the passage column takes the deck's
+   height and scrolls a longer passage, as the communicating-agents player
+   does. Without this the column reserves the longest passage's height
+   (set inline by player.js) and short passages leave a large gap on the host
+   page. Layout only: player.js is unchanged. */
+@container (min-width: 1040px) {
+  .sp .sp-now { contain: size; align-self: stretch; min-height: 0 !important; display: flex; flex-direction: column; }
+  .sp .sp-now__text { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 10px; scrollbar-width: thin; scrollbar-color: var(--sp-rule-strong) transparent; }
+}
+
+/* Phone landscape (2026-12-14): the stage is sized by the screen height, so the slide and its controls
+   share one screen. Not applied to ?embed=1 frames, whose host page sets their size. */
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  html:not(.embed) main { display: flex; flex-direction: column; max-width: none; padding: 6px 10px 10px; }
+  html:not(.embed) main > .talk-head { order: 2; margin: 18px 0 8px; }
+  html:not(.embed) main > .sp { order: 1; }
+  html:not(.embed) .sp:not(.sp--max) .sp-grid { width: min(100%, calc((100svh - 108px) * 16 / 9)); margin-inline: auto; }
+  html:not(.embed) .sp:not(.sp--max) .sp-controls { margin-top: 8px; }
+  html:not(.embed) .sp:not(.sp--max) .sp-where { margin-top: 2px; }
+  /* the Nextdoor talk's own full-page layout */
+  html:not(.embed) .fs-page { padding: 6px 10px 10px; gap: 6px; min-height: 0; }
+  html:not(.embed) .fs-page > .fs-head { order: 2; margin-top: 12px; }
+  html:not(.embed) .fs-page > .sp { order: 1; }
 }
