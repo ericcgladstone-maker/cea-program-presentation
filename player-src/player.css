@@ -170,14 +170,13 @@
   .sp .sp-now__text p { animation: none; }
 }
 
-/* Prototype 2026-12-12: beside the deck, the passage column takes the deck's
-   height and scrolls a longer passage, as the communicating-agents player
-   does. Without this the column reserves the longest passage's height
-   (set inline by player.js) and short passages leave a large gap on the host
-   page. Layout only: player.js is unchanged. */
+/* Beside the deck the player keeps the deck's height, and grows only while a
+   passage longer than that is showing, so no text is cut off (2026-12-30).
+   player.js reserves the longest passage's height inline, for the stacked
+   layout; that reservation is dropped here. */
 @container (min-width: 1040px) {
-  .sp .sp-now { contain: size; align-self: stretch; min-height: 0 !important; display: flex; flex-direction: column; }
-  .sp .sp-now__text { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-right: 10px; scrollbar-width: thin; scrollbar-color: var(--sp-rule-strong) transparent; }
+  .sp .sp-now { align-self: start; }
+  .sp .sp-now__text { min-height: 0 !important; }
 }
 
 /* Phone landscape (2026-12-14): the stage is sized by the screen height, so the slide and its controls
